@@ -44,8 +44,7 @@ impl FileTransfer {
         let mut client = Client::new(stream);
 
         println!("Starting file transfer...");
-        
-        // Transmit the file data
+
         match client.transmit(data).await {
             Ok(()) => {
                 println!("File transfer completed successfully");
@@ -89,13 +88,8 @@ mod tests {
     async fn test_basic_transfer() -> io::Result<()> {
         let mut file_transfer = FileTransfer::new();
         
-        // Start server
         file_transfer.start_server().await?;
-        
-        // Test data
         let test_data = b"Test data".to_vec();
-        
-        // Send file
         file_transfer.send_file(test_data).await?;
         
         Ok(())
@@ -105,13 +99,8 @@ mod tests {
     async fn test_large_transfer() -> io::Result<()> {
         let mut file_transfer = FileTransfer::new();
         
-        // Start server
         file_transfer.start_server().await?;
-        
-        // Create large test data (100KB)
         let test_data = vec![0u8; 102400];
-        
-        // Send file
         file_transfer.send_file(test_data).await?;
         
         Ok(())
